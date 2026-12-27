@@ -1,0 +1,4 @@
+-keepattributes *Annotation*
+-keep class com.pureguard.blocker.data.local.db.entity.** { *; }
+-keep class dagger.hilt.** { *; }
+-dontwarn org.tensorflow.lite.**

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PureGuard</string>
+    <string name="accessibility_service_label">PureGuard Protection Engine</string>
+    <string name="accessibility_service_description">Monitors browser address bars, search queries, and visible text locally on your device to block adult content even when a VPN is active, and protects Strict Mode settings from being bypassed.</string>
+    <string name="device_admin_label">PureGuard Uninstall Lock</string>
+    <string name="device_admin_description">Prevents PureGuard from being uninstalled while Strict Mode protection is active.</string>
+</resources>
