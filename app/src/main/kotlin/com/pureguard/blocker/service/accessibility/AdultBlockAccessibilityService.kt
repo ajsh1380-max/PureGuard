@@ -135,6 +135,6 @@ class AdultBlockAccessibilityService : AccessibilityService() {
     }
 
     private fun fmt(ms: Long): String = "${TimeUnit.MILLISECONDS.toHours(ms)}h ${TimeUnit.MILLISECONDS.toMinutes(ms) % 60}m"
-    override fun onInterrupt() = overlay.dismiss()
+    override fun onInterrupt() { overlay.dismiss() }
     override fun onDestroy() { overlay.dismiss(); scope.cancel(); super.onDestroy() }
 }

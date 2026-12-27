@@ -54,8 +54,9 @@ class LocalDnsVpnService : VpnService() {
             val inp = FileInputStream(pfd.fileDescriptor); val out = FileOutputStream(pfd.fileDescriptor)
             val pkt = ByteArray(32767); val up = InetAddress.getByName("1.1.1.3")
             while (isActive) {
-                val len = runCatching { inp.read(pkt) }.getOrElse { break }
-                val q = if (len > 0) DnsPacketHandler.parseIpv4UdpDns(pkt, len) else null ?: continue
+                val len = try { inp.read(pkt) } catch (e: Exception) { break }
+                if (len <= 0) continue
+                val q = DnsPacketHandler.parseIpv4UdpDns(pkt, len) ?: continue
                 if (domainMatcher.isHostBlocked(q.queriedHost)) {
                     runCatching { out.write(DnsPacketHandler.buildNxDomainResponse(pkt, q)) }; continue
                 }
