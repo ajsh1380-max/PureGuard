@@ -227,64 +227,69 @@ public class ZombieGame extends ApplicationAdapter {
 
         shapes.identity();
         shapes.translate(px - 0.14f, hipY, pz);
-        shapes.rotate(legPhase, 1, 0, 0);
+        shapes.rotate(1, 0, 0, legPhase);
         shapes.translate(0, -legH / 2f, 0);
         shapes.setColor(r * 0.82f, g * 0.82f, b * 0.82f, 1);
-        shapes.cylinder(0.16f, legH, 0.20f, 8);
+        cyl(0.16f, legH, 0.20f);
 
         shapes.identity();
         shapes.translate(px + 0.14f, hipY, pz);
-        shapes.rotate(-legPhase, 1, 0, 0);
+        shapes.rotate(1, 0, 0, -legPhase);
         shapes.translate(0, -legH / 2f, 0);
-        shapes.cylinder(0.16f, legH, 0.20f, 8);
+        cyl(0.16f, legH, 0.20f);
 
         shapes.identity();
         shapes.translate(px, hipY - 0.05f * fallY, pz);
         shapes.setColor(r * 0.9f, g * 0.9f, b * 0.9f, 1);
-        shapes.cylinder(0.48f, 0.20f * fallY, 0.32f, 10);
+        cyl(0.48f, 0.20f * fallY, 0.32f);
 
         shapes.identity();
         shapes.translate(px, hipY + torsoH / 2f, pz);
         shapes.setColor(r, g, b, 1);
-        shapes.cylinder(0.50f, torsoH, 0.34f, 12);
+        cyl(0.50f, torsoH, 0.34f);
 
         shapes.identity();
         shapes.translate(px, shoulderY + 0.05f * fallY, pz);
-        shapes.cylinder(0.62f, 0.18f * fallY, 0.40f, 12);
+        cyl(0.62f, 0.18f * fallY, 0.40f);
 
         shapes.identity();
         shapes.translate(px, headBase + 0.18f * fallY, pz);
         shapes.setColor(r * 1.08f, g * 1.08f, b * 1.08f, 1);
-        shapes.cylinder(0.32f, 0.30f * fallY, 0.32f, 12);
+        cyl(0.32f, 0.30f * fallY, 0.32f);
 
         shapes.identity();
         shapes.translate(px, headBase + 0.33f * fallY + 0.05f * fallY, pz);
-        shapes.cone(0.32f, 0.10f * fallY, 0.32f, 12);
+        cyl((0.32f) * 0.8f, 0.10f * fallY, (0.32f) * 0.8f);
 
         shapes.identity();
         shapes.translate(px - 0.32f, shoulderY, pz);
-        shapes.rotate(-armPhase, 1, 0, 0);
+        shapes.rotate(1, 0, 0, -armPhase);
         shapes.translate(0, -0.30f * fallY, 0);
         shapes.setColor(r * 0.88f, g * 0.88f, b * 0.88f, 1);
-        shapes.cylinder(0.14f, 0.60f * fallY, 0.14f, 8);
+        cyl(0.14f, 0.60f * fallY, 0.14f);
 
         shapes.identity();
         shapes.translate(px + 0.32f, shoulderY, pz);
-        shapes.rotate(armPhase, 1, 0, 0);
+        shapes.rotate(1, 0, 0, armPhase);
         shapes.translate(0, -0.30f * fallY, 0);
-        shapes.cylinder(0.14f, 0.60f * fallY, 0.14f, 8);
+        cyl(0.14f, 0.60f * fallY, 0.14f);
 
         if (fallY > 0.5f) {
             shapes.setColor(1, 0.12f, 0.12f, 1);
             shapes.identity();
             shapes.translate(px - 0.08f, headBase + 0.18f * fallY, pz - 0.16f * fallY);
-            shapes.cylinder(0.06f, 0.04f, 0.04f, 8);
+            cyl(0.06f, 0.04f, 0.04f);
             shapes.identity();
             shapes.translate(px + 0.05f, headBase + 0.18f * fallY, pz - 0.16f * fallY);
-            shapes.cylinder(0.06f, 0.04f, 0.04f, 8);
+            cyl(0.06f, 0.04f, 0.04f);
         }
 
         shapes.identity();
+    }
+
+    // ShapeRenderer has no 3D cylinder: draw a centered box (blocky style) at the current transform
+    private void cyl(float width, float height, float depth) {
+        shapes.box(-width / 2f, -height / 2f, depth / 2f, width, height, depth);
     }
 
     private void updatePlayer(float delta) {
